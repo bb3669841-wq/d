@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%; /* Warm cream #FCFBF8 */
+    --foreground: 220 20% 15%; /* Deep dark for text */
+
+    --primary: 25 90% 55%; /* Warm orange */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 180 30% 90%; /* Soft teal/turquoise bg */
+    --secondary-foreground: 180 50% 30%;
+
+    --accent: 45 95% 55%; /* Warm yellow */
+    --accent-foreground: 20 20% 15%;
+
+    --muted: 35 20% 90%;
+    --muted-foreground: 25 10% 45%;
+
+    --border: 35 20% 90%;
+    --input: 35 20% 90%;
+    --ring: 25 90% 55%;
+    
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+  .shimmer {
+    @apply relative overflow-hidden bg-gray-200;
+  }
+  .shimmer::before {
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent;
+    content: "";
+    animation: shimmer 1.5s infinite;
+  }
+  
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
